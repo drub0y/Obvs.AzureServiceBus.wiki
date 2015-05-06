@@ -6,7 +6,7 @@ Azure Service Bus supports two different patterns of message processing:
 
 In order to leverage the Peek Lock pattern, the Azure Service Bus Transport for Obvs provides a base class provides some additional messaging functionality beyond the base Obvs Framework.
 
-# Opt-in to the Peek Lock Messaging Patter
+# Opt-in to the Peek Lock Messaging Pattern
 The first thin you must do to opt-in to the Peek Lock messaging pattern is to derive your base most message class from `PeekLockMessage`. This abstract class itself derives from the standard `IMessage` interface that all messaging classes must derive from when working with the core Obvs Framework. The class itself exposes no extra state or functionality. It is, for all intents and purposes, a marker class that let's the Obvs Azure Service Bus Transport know that you require Peek Lock control over your messages.
 
 # Peek Lock Message Control
