@@ -6,14 +6,14 @@ Azure Service Bus supports two different patterns of message processing:
 
 In order to leverage the Peek Lock pattern, the Azure Service Bus Transport for Obvs provides a base class provides some additional messaging functionality beyond the base Obvs Framework.
 
-# Opt-in to the Peek Lock Messaging Pattern
-The first thing you must do to opt-in to the Peek Lock messaging pattern is to derive your base most message class from `PeekLockMessage`. The class itself exposes no extra state or functionality. It is, for all intents and purposes, a marker class that let's the Obvs Azure Service Bus Transport know that you require Peek Lock control over your messages.
+# Opt-in to the Peek Lock Messaging Pattern _(obsoleted)_
+~~The first thing you must do to opt-in to the Peek Lock messaging pattern is to derive your base most message class from `PeekLockMessage`. The class itself exposes no extra state or functionality. It is, for all intents and purposes, a marker class that let's the Obvs Azure Service Bus Transport know that you require Peek Lock control over your messages.~~
 
-*NOTE*: A future version of the library will likely remove this requirement in favor of proxy classes. See #13 for more information.
+As of release **0.14.0-beta2** this requirement of inheriting from the base `PeekLockMessage` class _has been removed_ as has the class itself. See #14 for more information.
 
 # Specify MessageReceiveMode.PeekLock when configuring a particular messaging entity
 When configuring a messaging entity using the configuration methods such as `UsingQueueFor` or `UsingSubscriptionFor` use an overload that takes a `MessageReceiveMode` parameter and specify the `PeekLock` option. 
 
 # Peek Lock Message Control
-As mentioned, the `PeekLockMessage` class itself does not provide any addition functionality. Instead, the framework offers an extension method of the `IMessage` class called `GetPeekLockControl` that returns an `IMessagePeekLockControl` instance that provides the Peek Lock control methods.
+The framework offers an extension method to your message classes called `GetPeekLockControl` which returns an `IMessagePeekLockControl` instance that provides the expected Peek Lock Control methods.
 
